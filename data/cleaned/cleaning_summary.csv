@@ -1,0 +1,14 @@
+Metric,Before (raw),After (cleaned),Rule
+students rows,151,150,Dropped 1 duplicate (STU143)
+unique student IDs,150,150,Should stay 150
+duplicate student IDs,1,0,Keep first
+missing names,2,2,Filled as Unknown
+non-standard department rows,6,0,Mapped to CSE/ECE/ME
+non-standard gender rows,3,0,Mapped to M/F
+attendance rows,150,150,No rows dropped
+attended > held,1,0,Capped then recalculated %
+attendance % > 100,1,0,Recalculated from counts
+marks rows,751,750,Dropped 1 duplicate (STU131-CS203)
+duplicate mark keys,1,0,Keep first
+missing marks (NaN),4,6,4 original missing + 2 invalid set to NaN
+marks < 0 or > 100,2,0,"Set to NaN, not imputed"
